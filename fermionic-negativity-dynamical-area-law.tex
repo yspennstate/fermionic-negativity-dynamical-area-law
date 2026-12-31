@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,graphicx,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp decay conditions for the dynamical area law of fermionic negativity},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\nuc}[1]{\left\|#1\right\|_1}
+\newcommand{\fro}[1]{\left\|#1\right\|_2}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bd}{\abs{\partial A}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Sharp decay conditions for the dynamical area law\\of fermionic negativity}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fermions on a cube of side $L$ in $\mathbb Z^d$ evolve under a Lindblad equation with a quadratic Hamiltonian and linear jump operators, whose coefficients decay as the distance to the power $-\alpha$. Matsuda and Gong proved that the logarithmic negativity of a region $A$ increases at a rate at most proportional to its boundary when $\alpha>d+1$, and asked for the optimal condition. We show that for all regions together it is $\alpha>\max(d/2+1,\,3d/4)$, and that for half spaces, or for Hamiltonian evolution alone, it is $\alpha>d/2+1$ in every dimension. For $\alpha>d/2$ we find the order in $L$ of the largest rate per unit of boundary, at and below the thresholds. The upper bounds hold for every state of even parity, Gaussian or not. The term $3d/4$ matters only for $d\ge5$. It comes from collective loss with unbounded total strength, and for Gaussian states under pure loss it is a transient: at a fixed positive time the condition is $\alpha>d/2+1$ in every dimension. For hopping amplitudes of equal sign, $\alpha>1$ suffices across a plane in dimensions one and two.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+\leavevmode\hypertarget{def:lattice}{}\phantomsection\label{par:lattice}%
+Let $\Lambda=\{1,\dots,L\}^d$ with the distance $\abs{x-y}=\max_i\abs{x_i-y_i}$, and place a fixed number $s$ of fermion modes at every site. The Majorana operators $\gamma_i$ are Hermitian with $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}$, and there are $2s$ of them at each site. For $A\subset\Lambda$ let $B=\Lambda\setminus A$, and let $\bd$ be the number of nearest neighbour pairs with one point in $A$ and the other in $B$. We write $i\in A$ when $\gamma_i$ sits at a site of $A$. Regions are nonempty with nonempty complement.
+
+\leavevmode\hypertarget{def:model}{}\phantomsection\label{par:model}%
+The state $\rho$ is a density matrix commuting with the total parity (an \emph{even} state), and it evolves by
+\begin{equation}\label{eq:lind}
+\dot\rho=-i[H,\rho]+\sum_\mu\Bigl(L_\mu\rho L_\mu^\dagger-\tfrac12\{L_\mu^\dagger L_\mu,\rho\}\Bigr),\qquad
+H=\frac i2\sum_{i,j}h_{ij}\gamma_i\gamma_j,\qquad L_\mu=\sum_j\ell_{\mu j}\gamma_j ,
+\end{equation}
+with $h$ real and antisymmetric. Each $\mu=(z,k)$ has a centre $z\in\Lambda$ and a channel index $k$. The number of channels at a centre is arbitrary. For sites $x,y,z$ let $h_{xy}$ be the $2s\times2s$ block of $h$, and let $\ell_{zx}$ be the block of $\ell$ with rows $(z,k)$ and with columns the Majorana operators at $x$. We assume, for fixed $J>0$ and $\alpha>0$,
+\begin{equation}\label{eq:loc}
+\norm{h_{xy}}\le J(1+\abs{x-y})^{-\alpha},\qquad \norm{\ell_{zx}}\le J(1+\abs{x-z})^{-\alpha}.
+\end{equation}
+
+\leavevmode\hypertarget{def:neg}{}\phantomsection\label{par:neg}%
+Let $R$ be the linear map that multiplies each product of distinct Majorana operators by $i^k$, where $k$ is the number of its factors in $A$. This is the partial time reversal of Shapourian, Shiozaki and Ryu \cite{SSR} up to a local unitary. The fermionic logarithmic negativity is
+\begin{equation}\label{eq:neg}
+\cE(\rho)=\log\nuc{R(\rho)},
+\end{equation}
+where $\nuc\cdot$ is the sum of the singular values, the nuclear norm. We write $D^+$ for the upper right derivative in time.
+
+Matsuda and Gong \cite{MG} proved for Gaussian states that $D^+\cE\le C\bd$ when $\alpha>d+1$ \cite[Theorem~2]{MG}. This is the condition known for the entanglement entropy of spin systems under long-range Hamiltonians \cite{GFBG}, where it follows from the bound of Van Acoleyen, Mari\"en and Verstraete on entanglement rates \cite{VMV}. They leave the optimal condition open. In their supplement they report numerical evidence, from hopping with random signs, that the condition cannot be relaxed beyond $\alpha>d/2+1$, while for hopping with equal signs the rate obeys the area law down to $\alpha=1$ in dimensions one and two, and they point to the trace norm of the blocks joining $A$ to $B$ as the quantity to estimate. Steady states of quadratic Lindblad equations with power-law jump operators are studied in \cite{CRP}.
+
+\leavevmode\hypertarget{def:exp}{}\phantomsection\label{par:exp}%
+Put
+\begin{equation}\label{eq:exp}
+\alpha_*=\max\Bigl(\frac d2+1,\ \frac{3d}4\Bigr),\qquad
+e(\alpha)=\max\Bigl(\frac d2+1-\alpha,\ \frac{3d}2-2\alpha\Bigr).
+\end{equation}
+Thus $e(\alpha)<0$ exactly when $\alpha>\alpha_*$, and the second term is the larger one in $e(\alpha)$ when $\alpha<d-1$. For $d\le4$ we have $\alpha_*=d/2+1$.
+
+\leavevmode\hypertarget{def:rates}{}\phantomsection\label{par:rates}%
+Let $\Phi_L(\alpha)$ be the supremum of $D^+\cE(\rho)/\bd$ at time zero over all regions $A$, all even states $\rho$ and all generators \eqref{eq:lind} obeying \eqref{eq:loc}. Let $\Phi_L^{\rm pl}(\alpha)$ be the same supremum over the half cube $A=\{x_1\le L/2\}$ only, for even $L$, and let $\Phi^{\rm H}_L(\alpha)$ be the supremum over all regions when there are no jump operators. We write $f\asymp g$ when $f/g$ is bounded above and below by positive constants that depend only on $d,\alpha,J,s$, for all $L\ge L_0(d,\alpha,J,s)$.
+
+\begin{theorem}\label{t:main}
+Let $\alpha>d/2$. Then
+\[
+\Phi_L^{\rm pl}(\alpha)\asymp\Phi_L^{\rm H}(\alpha)\asymp
+\begin{cases}1,&\alpha>d/2+1,\\ \log L,&\alpha=d/2+1,\\ L^{d/2+1-\alpha},&\alpha<d/2+1,\end{cases}
+\qquad
+\Phi_L(\alpha)\asymp
+\begin{cases}1,&\alpha>\alpha_*,\\ \log L,&\alpha=\alpha_*,\ d\le4,\\ (\log L)^{1/2+1/d},&\alpha=\alpha_*,\ d\ge5,\\ L^{e(\alpha)},&\alpha<\alpha_*.\end{cases}
+\]
+\end{theorem}
+
+So the area law for the rate of increase holds for all regions exactly when $\alpha>\max(d/2+1,3d/4)$, and across a plane exactly when $\alpha>d/2+1$ (Figure~\ref{f:thresholds}). The lower bounds are attained by Gaussian states. For the Hamiltonian and planar cases, and for all regions when $\alpha\ge d-1$ or $d\le 2$, they come from pairs of cubes facing each other across a plane, coupled by a Hadamard matrix. For the others a single occupied site, or a small occupied cube, is coupled by collective loss to a large empty region.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\linewidth]{figures/thresholds.pdf}
+\caption{Left: the sufficient condition $\alpha>d+1$ and the sharp thresholds of Theorem~\ref{t:main}. The solid and dashed curves separate at $d=4$. Right: the exponent of $L$ in $\Phi_L(\alpha)$ for three dimensions. The change of slope at $\alpha=d-1$ for $d=8$ marks where the collective loss examples take over.}
+\label{f:thresholds}
+\end{figure}
+
+\leavevmode\hypertarget{def:K}{}\phantomsection\label{par:K}%
+The hypothesis \eqref{eq:loc} does not bound the norm of the full matrix $\ell$ when $\alpha\le d$. The next result shows that only collective channels of growing total strength raise the threshold above $d/2+1$.
+
+\begin{theorem}\label{t:bounded}
+Let $\alpha>d/2$ and suppose in addition that $\norm\ell\le K$. Then for all regions and all even states
+\[
+D^+\cE\le C\bd\sum_{r}r^{d/2+1-\alpha},
+\]
+the sum being over the powers of two $r\le L$, with $C=C(d,\alpha,J,s,K)$. The orders of $\Phi_L^{\rm pl}$ in Theorem~\ref{t:main} are attained by pure loss with $\norm\ell$ bounded in $L$.
+\end{theorem}
+
+The rate in Theorem~\ref{t:main} is a supremum over states, and the state may be chosen for the moment of observation. For Gaussian states under pure loss the examples behind $3d/4$ do not survive a positive waiting time.
+
+\begin{theorem}\label{t:time}
+Let $H=0$ and let the jump operators be combinations of annihilation operators, with coefficients that do not depend on time and obey \eqref{eq:loc}. Let the state at time zero be Gaussian and even. For every $t>0$ there is $C=C(t,d,\alpha,J,s)$ such that at time $t$, for every region,
+\[
+D^+\cE\le C\bd\ \text{ if }\alpha>\tfrac d2+1,\qquad D^+\cE\le C\bd\,(1+\log L)^{3/2}\ \text{ if }\alpha=\tfrac d2+1 .
+\]
+If $\alpha\le d/2+1$, there are such evolutions for which the rate across a plane at time $t$ is at least $c(t)L^{d-1}\log L$.
+\end{theorem}
+
+In particular, for $d\ge5$ and $d/2+1<\alpha\le3d/4$ there are Gaussian evolutions whose rate per unit of boundary is unbounded in $L$ at time zero, and is bounded at each fixed later time (Figure~\ref{f:burst}). For $d\le4$ the first bound is contained in Theorem~\ref{t:main}, which also replaces the power $3/2$ by $1$.
+
+\leavevmode\hypertarget{def:uni}{}\phantomsection\label{par:uni}%
+The last result accounts for the difference between equal and random signs.
+
+\begin{proposition}\label{p:uniform}
+Let $s=1$, let $\alpha>\max(1,d-1)$ and let $H=\tau\sum_{\{x,y\}}\abs{x-y}_{\rm e}^{-\alpha}(a_x^\dagger a_y+a_y^\dagger a_x)$ with $\tau$ real, where $\abs\cdot_{\rm e}$ is the Euclidean distance and $a_x$ the annihilation operators. Suppose that every jump operator is supported in $A$ or in $B$. For the half cube $A=\{x_1\le L/2\}$ and every even state,
+\[
+D^+\cE\le2\abs\tau L^{d-1}\sum_{i\ge1}(2i-1)^{-\alpha}.
+\]
+\end{proposition}
+
+Section~\ref{s:rate} bounds the rate by nuclear norms. Section~\ref{s:upper} estimates these norms and proves the upper bounds of Theorem~\ref{t:main} away from the endpoint in $d\ge5$, together with Theorem~\ref{t:bounded}. Section~\ref{s:end} treats that endpoint. Section~\ref{s:lower} gives the examples, Section~\ref{s:time} proves Theorem~\ref{t:time}, and Section~\ref{s:uniform} proves Proposition~\ref{p:uniform}. Constants $C,c>0$ depend on $d,\alpha,J,s$ only, unless stated, and change from line to line. Sums over $r$ and $q$ run over powers of two.
+
+\section{The rate is bounded by nuclear norms}\label{s:rate}
+
+\leavevmode\hypertarget{def:blocks}{}\phantomsection\label{par:blocks}%
+Let $h_{AB}$ be the block of $h$ with rows in $A$ and columns in $B$, and let
+\[
+C_{ab}=\sum_\mu\overline{\ell_{\mu a}}\,\ell_{\mu b}\qquad(a\in A,\ b\in B)
+\]
+be the block of the Gram matrix $\ell^*\ell$ that joins $A$ to $B$.
+
+\begin{proposition}\label{p:rate}
+For every even state, $D^+\cE\le2\nuc{h_{AB}}+8\nuc{C}$.
+\end{proposition}
+
+A bound of this form for Gaussian states is \cite[Lemma~2]{MG}. The argument below uses only the algebra of $R$ and applies to every even state.
+
+\begin{proof}
+Let $u$ be a linear combination of Majorana operators in $A$, let $v$ be one in $B$, and let $W$ be a combination of products of $p$ factors with $p$ of fixed parity. Then
+\begin{equation}\label{eq:rules}
+R(uW)=i(-1)^pR(W)u,\quad R(Wu)=i(-1)^p\,uR(W),\quad R(vW)=vR(W),\quad R(Wv)=R(W)v .
+\end{equation}
+It suffices to check this on a product $W$ of distinct Majorana operators. If $u=\gamma_a$ is not a factor of $W$, then $uW$ has one more factor in $A$ and $uW=(-1)^pWu$. If it is a factor, then $uW$ has one factor fewer in $A$ and $uW=(-1)^{p-1}Wu$. As $i^{-1}=-i$, both cases give the first two rules. The last two are clear.
+
+Write $N=R(\rho)$. Split the generator into the terms with all operators in $A$, those with all operators in $B$, and the rest. By \eqref{eq:rules}, for $u$ in $A$ and $W=\rho$ even,
+\[
+R(u\rho u^\dagger)=u^\dagger Nu,\qquad R(u^\dagger u\rho)=Nuu^\dagger,\qquad R(\rho u^\dagger u)=uu^\dagger N ,
+\]
+so the dissipator with jump $u$ becomes the dissipator with jump $u^\dagger$. In the same way $[\gamma_a\gamma_{a'},\rho]$ becomes $[N,\gamma_{a'}\gamma_a]$, so the Hamiltonian terms in $A$ become a commutator with a Hermitian operator. The terms in $B$ keep their form. Hence the terms inside $A$ and inside $B$ generate, after applying $R$, a trace preserving completely positive semigroup $S_\tau$ acting on $N$. Its dual is unital and completely positive, so it is a contraction in operator norm, and $S_\tau$ is a contraction in nuclear norm.
+
+The remaining Hamiltonian terms are $H_\times=i\sum_{a,b}h_{ab}\gamma_a\gamma_b$. Take real singular vectors, $h_{AB}=\sum_ks_kx_ky_k^{\mathsf T}$, and put $u_k=\sum_a(x_k)_a\gamma_a$ and $v_k=\sum_b(y_k)_b\gamma_b$. These are Hermitian unitaries. As $-i[H_\times,\rho]=\sum_ks_k[u_kv_k,\rho]$, the rules give
+\[
+R(-i[H_\times,\rho])=\sum_ks_k(-iv_kNu_k-iu_kNv_k),
+\]
+whose nuclear norm is at most $2\nuc{h_{AB}}\nuc N$. Write $L_\mu=u_\mu+v_\mu$ with $u_\mu$ in $A$ and $v_\mu$ in $B$. The cross terms are $u_\mu\rho v_\mu^\dagger+v_\mu\rho u_\mu^\dagger-\frac12\{u_\mu^\dagger v_\mu+v_\mu^\dagger u_\mu,\rho\}$. Under $R$ each of the six products becomes, up to a phase, a product of $N$, one linear form in $A$ and one in $B$. The coefficients, summed over $\mu$, are the entries of $C$ or their conjugates. Let $C=\sum_k\sigma_kx_ky_k^*$ be a singular value decomposition. A linear form $w$ with unit coefficient vector satisfies $ww^\dagger+w^\dagger w=2$, so $\norm w\le\sqrt2$. Each of the six products, summed over $\mu$, therefore has nuclear norm at most $2\nuc C\nuc N$. The weights are $1,1$ and four times $\frac12$, which gives $8\nuc C\nuc N$.
+
+Let $X$ be the image under $R$ of the cross terms at the time considered. Then $R(\rho_{t+\tau})=S_\tau N+\tau X+o(\tau)$, and
+\[
+\nuc{R(\rho_{t+\tau})}\le\nuc N\bigl(1+\tau(2\nuc{h_{AB}}+8\nuc C)\bigr)+o(\tau).
+\]
+Since $\nuc N\ge\abs{\tr N}=1$, taking logarithms proves the claim.
+\end{proof}
+
+Figure~\ref{f:bound} compares the two sides on random states and generators. For one Hamiltonian bond the constant $2$ is attained, by \eqref{eq:twoham} below.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.5\linewidth]{figures/bound.pdf}
+\caption{Rate of change of $\cE$ against the bound of Proposition~\ref{p:rate}, for $240$ random even states of four modes with two modes in $A$, most of them not Gaussian, and random generators \eqref{eq:lind}. The line is equality. Rates of decrease are not bounded by the boundary, and many points lie below zero.}
+\label{f:bound}
+\end{figure}
+
+\section{Upper bounds}\label{s:upper}
+
+\leavevmode\hypertarget{def:boxes}{}\phantomsection\label{par:boxes}%
+For a power of two $r\le L$, divide $\{1,\dots,L\}$ into intervals of length between $r$ and $2r$, and $\Lambda$ into the products of these intervals. Enlarge each product by $2r$ in every direction and intersect it with $\Lambda$. We call the products \emph{cores} and the enlarged sets \emph{boxes of scale $r$}. A box $Q$ has sides between $r$ and $6r$, and every site lies in at most $C$ boxes of scale $r$. Let $m(Q)$ be the smaller of the numbers of points of $A$ and of $B$ in $Q$, so $m(Q)\le Cr^d$.
+
+\begin{lemma}\label{l:iso}
+At every scale $r$ we have $\sum_Qm(Q)^{1-1/d}\le C\bd$ and $\sum_Qm(Q)\le Cr\bd$, and at most $C\bd$ boxes have $m(Q)>0$.
+\end{lemma}
+
+\begin{proof}
+Let $S\subset Q$ be the set of the smaller colour, $m=\abs S\ge1$, $\theta=m/\abs Q\le\frac12$. Let $l_i$ be the sides of $Q$ and let $a_i$ be the fraction of the lines in direction $i$ that meet $S$. The inequality of Loomis and Whitney \cite{LW}, $m^{d-1}\le\prod_i\abs{\pi_iS}$ for the coordinate projections $\pi_i$, gives $\prod_ia_i\ge\theta^{d-1}$. So $a_i\ge\theta^{1-1/d}$ for some $i$. At most a fraction $\theta$ of the lines in this direction lie entirely in $S$. The fraction of lines that contain both colours is at least $\theta^{1-1/d}(1-2^{-1/d})$, and each of them contains a pair counted in $\bd$ with both ends in $Q$. There are $\abs Q/l_i$ lines, so the number of such pairs is at least $c\,\theta^{1-1/d}\abs Q/l_i\ge c\,m^{1-1/d}$. Since the boxes overlap boundedly, this proves the first claim and the third. The second follows from $m\le Cr\,m^{1-1/d}$.
+\end{proof}
+
+\leavevmode\hypertarget{def:shells}{}\phantomsection\label{par:shells}%
+\textbf{Shells.} For a power of two $r$ let $h^{(r)}$ and $\ell^{(r)}$ keep the blocks of $h$ and $\ell$ with $r\le1+\abs{x-y}<2r$. By \eqref{eq:loc}, every row or column of blocks of $h^{(r)}$ and every block column of $\ell^{(r)}$, as well as the set of all rows of $\ell^{(r)}$ with a given centre, has Hilbert--Schmidt norm
+\begin{equation}\label{eq:row}
+\fro{\cdot}\le Cr^{d/2-\alpha},
+\end{equation}
+because it contains at most $Cr^d$ blocks and each block has at most $2s$ columns. Bounding the norm of a matrix of blocks by its row and column sums gives $\norm{\ell^{(r)}}\le Cr^{d-\alpha}$.
+
+\textbf{The Hamiltonian term.} Split the rows of $h_{AB}^{(r)}$ according to the core that contains the site. For the core of $Q$ both sites lie in $Q$. If the smaller colour is that of the rows, the piece has at most $m(Q)$ nonzero block rows, and otherwise at most $m(Q)$ nonzero block columns. The nuclear norm is at most the sum of the norms of the rows, or of the columns. By \eqref{eq:row} and Lemma~\ref{l:iso},
+\begin{equation}\label{eq:hambound}
+\nuc{h_{AB}}\le C\sum_r\sum_Qm(Q)r^{d/2-\alpha}\le C\bd\sum_rr^{d/2+1-\alpha}.
+\end{equation}
+With Proposition~\ref{p:rate} this gives the upper bounds for $\Phi^{\rm H}_L$.
+
+\textbf{The jump term across a plane.} Let $A=\{x_1\le L/2\}$. Then $C=\sum_z\ell_{z,A}^*\ell_{z,B}$, where $\ell_{z,A}$ is the part of $\ell$ with centre $z$ and columns in $A$, and $\nuc{\ell_{z,A}^*\ell_{z,B}}\le\fro{\ell_{z,A}}\fro{\ell_{z,B}}$. If $z$ is at distance $k\ge1$ from the other side of the cut, one factor is at most $C$ and the other at most $Ck^{d/2-\alpha}$, by summing the squares in \eqref{eq:row}. Here $\alpha>d/2$ is used. Hence $\nuc C\le CL^{d-1}\sum_{k\le L}k^{d/2-\alpha}$, which has the order stated for $\Phi^{\rm pl}_L$.
+
+\textbf{The jump term for all regions.} Expand $\ell$ in shells in both factors of $C$. For a pair of shells let $r$ be the larger and $q\le r$ the smaller scale, and split the centres according to the cores of scale $r$. Fix $Q$ and the piece $P=D^*F$ or $P=F^*D$, where $D$ is taken from $\ell^{(q)}$ and $F$ from $\ell^{(r)}$, with centres in the core of $Q$ and with inputs of opposite colours. All inputs lie in $Q$. Write $m=m(Q)$.
+
+\begin{lemma}\label{l:two}
+$\nuc P\le Cr^{d/2-\alpha}\min\bigl\{m\,q^{d-\alpha},\ \sqrt{m\,r^d}\;q^{d/2-\alpha}\bigr\}$.
+\end{lemma}
+
+\begin{proof}
+The factor whose inputs have the smaller colour has at most $m$ nonzero block columns and the other at most $Cr^d$. By \eqref{eq:row} the product of the Hilbert--Schmidt norms is at most $C\sqrt m\sqrt{r^d}\,r^{d/2-\alpha}q^{d/2-\alpha}$, which is the second bound. For the first, suppose that the inputs of $F$ have the smaller colour. Then $\rank P\le Cm$, $\fro F\le C\sqrt m\,r^{d/2-\alpha}$ and $\norm D\le Cq^{d-\alpha}$, so $\nuc P\le\sqrt{Cm}\,\norm D\fro F$ is as claimed. Suppose instead that the inputs of $D$ have the smaller colour. Then $\fro D\le C\sqrt m\,q^{d/2-\alpha}$, and only the at most $Cmq^d$ centres within distance $2q$ of these inputs contribute. The rows of $F$ with these centres have Hilbert--Schmidt norm at most $C\sqrt{mq^d}\,r^{d/2-\alpha}$. The product of the two is the first bound.
+\end{proof}
+
+\begin{lemma}\label{l:scale}
+Let $\alpha>d/2$ and $1\le m\le Cr^d$. Then
+\[
+\sum_{q\le r}r^{d/2-\alpha}\min\bigl\{m\,q^{d-\alpha},\sqrt{m\,r^d}\,q^{d/2-\alpha}\bigr\}\le C\,m^{1-1/d}\,r^{e(\alpha)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The two terms are equal at $q_0=r\,m^{-1/d}$, the first is the smaller for $q\le q_0$, and the second is summable over $q\ge q_0$ with sum at most a constant times its value at $q_0$. If $\alpha<d$, the sum over $q$ of the minimum is at most $Cm\,q_0^{d-\alpha}=C\,m^{\alpha/d}r^{d-\alpha}$, so the left side is at most $C\,m^{\alpha/d}r^{3d/2-2\alpha}$. When $\alpha\le d-1$ we have $m^{\alpha/d}\le m^{1-1/d}$. When $\alpha>d-1$, we use $m^{\alpha/d}\le C\,m^{1-1/d}r^{\alpha-d+1}$ and get $C\,m^{1-1/d}r^{d/2+1-\alpha}$. If $\alpha\ge d$, the sum of the minimum is at most $C\,m(1+\log^+(r^d/m))\le C\,m^{1-1/d}r$, and the left side is at most $C\,m^{1-1/d}r^{d/2+1-\alpha}$.
+\end{proof}
+
+By Lemmas~\ref{l:two}, \ref{l:scale} and~\ref{l:iso},
+\begin{equation}\label{eq:jumpbound}
+\nuc C\le C\bd\sum_rr^{e(\alpha)} .
+\end{equation}
+With \eqref{eq:hambound} and Proposition~\ref{p:rate} this proves the upper bounds for $\Phi_L$ in Theorem~\ref{t:main}, except at $\alpha=\alpha_*$ in dimension $d\ge5$, where it gives $\log L$.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{t:bounded}]
+\leavevmode\hypertarget{def:split}{}\phantomsection\label{par:split}%
+Split the centres by colour. The centres in $A$ contribute $E^*S$ to $C$, where $E$ and $S$ are the parts of $\ell$ with centres in $A$ and inputs in $A$ and in $B$ respectively. Expand only $S$ in shells $r$, and split the centres into cores. Fix $Q$, let $S_Q$ be the piece of $S$ and $E_Q$ the rows of $E$ with centres in the core. The centres and the inputs of $S_Q$ have opposite colours and lie in $Q$. If $B$ is the smaller colour in $Q$, then $S_Q$ has at most $m=m(Q)$ nonzero block columns, so $\fro{S_Q}\le C\sqrt m\,r^{d/2-\alpha}$, the rank of $E_Q^*S_Q$ is at most $Cm$, and $\nuc{E_Q^*S_Q}\le C\sqrt m\,K\fro{S_Q}\le CKm\,r^{d/2-\alpha}$. If $A$ is the smaller colour, at most $m$ centres occur, so $\fro{S_Q}\le C\sqrt m\,r^{d/2-\alpha}$ and $\fro{E_Q}\le C\sqrt m$, and the product satisfies the same bound. Now sum as in \eqref{eq:hambound}. The centres in $B$ are treated in the same way, and the Hamiltonian term is \eqref{eq:hambound}.
+\end{proof}
+
+\section{The endpoint in dimension at least five}\label{s:end}
+
+Let $d\ge5$ and $\alpha=3d/4$, so $d/2+1<\alpha<d-1$. The Hamiltonian term is $O(\bd)$ by \eqref{eq:hambound}. We improve \eqref{eq:jumpbound} from $\log L$ to $(\log L)^{1/2+1/d}$. The point is that the pieces of different scales act on the same rows, and in Euclidean norm they add as orthogonal vectors.
+
+\leavevmode\hypertarget{def:group}{}\phantomsection\label{par:group}%
+Put $T=1+\log_2L$. Group the pieces $P$ of the previous section by the power of two $M$ with $M\le m(Q)<2M$, by the ratio $g=(r/q)^d\ge1$, by the smaller colour, and by which factor has the larger scale. There are finitely many choices of the last two. Let $\Sigma$ be the sum of the pieces of a group, transposed if necessary so that its rows belong to the smaller colour.
+
+\textbf{First bound.} By Lemma~\ref{l:iso} at most $C\bd M^{1/d-1}$ boxes of each scale occur. The second bound of Lemma~\ref{l:two} at $\alpha=3d/4$ is $C\sqrt M\,g^{1/4}$. Summing over boxes and over at most $T$ scales,
+\begin{equation}\label{eq:J1}
+\nuc\Sigma\le C\bd\,T\,M^{1/d-1/2}g^{1/4}.
+\end{equation}
+
+\textbf{Second bound.} \emph{Each row of $\Sigma$ has norm at most $C\sqrt T\,g^{-1/4}$.} Restrict a piece to one site of the smaller colour. The proof of the first bound of Lemma~\ref{l:two}, with $m$ replaced by $1$, shows that the row has norm at most $Cq^{d-\alpha}r^{d/2-\alpha}=Cg^{-1/4}$. For each $r$ boundedly many boxes contain the site. If $r\ge8q$, the other site is at a distance between $r/2$ and $3r$, so the rows from different scales have boundedly overlapping supports, and the squares of their norms add to at most $CTg^{-1/2}$. If $r<8q$, then $g\le C$. An entry block of a piece of scale $r$ has norm at most $Cr^dr^{-2\alpha}=Cr^{-d/2}$, by summing over the centres, and vanishes when the two sites are at distance more than $4r$. For sites at distance about $w$ the sum over $r\ge w/4$ is at most $Cw^{-d/2}$. There are at most $Cw^d$ sites at such distances, so each of the at most $T$ dyadic ranges of $w$ contributes at most $C$ to the squared norm.
+
+\emph{At most $C\bd M^{1/d}$ rows of $\Sigma$ are nonzero.} Let $x$ be a site of the smaller colour in a box $Q$ of the group. There are at least $cM$ sites of the other colour within distance $C_1M^{1/d}$ of $x$, for a constant $C_1$. Indeed, if $r\le C_1M^{1/d}/6$, all of $Q$ is within this distance and contains at least $M$ sites of the other colour. Otherwise the ball of this radius around $x$ meets $Q$ in at least $4M$ sites if $C_1$ is large, and fewer than $2M$ of them have the smaller colour. On the other hand, for a vector $w$ the number of $x$ such that $x$ and $x+w$ lie in $\Lambda$ and have different colours is at most $(\sum_i\abs{w_i})\bd$, since a path from $x$ to $x+w$ parallel to the axes crosses the boundary, and each boundary pair is used by at most one $x$ for each step of the path. Summing over $\abs w\le C_1M^{1/d}$ gives at most $CM^{1+1/d}\bd$ pairs. Dividing by $cM$ proves the claim.
+
+The nuclear norm is at most the sum of the norms of the rows, so
+\begin{equation}\label{eq:J2}
+\nuc\Sigma\le C\bd\sqrt T\,M^{1/d}g^{-1/4}.
+\end{equation}
+
+\textbf{Summation.} For $M\le T$ use \eqref{eq:J2}. The sum over $g$ and over $M\le T$ is at most $C\bd T^{1/2+1/d}$. For $M>T$ use \eqref{eq:J1} for $g\le M/T$ and \eqref{eq:J2} for $g>M/T$. The sum over $g$ is at most $C\bd T^{3/4}M^{1/d-1/4}$. Since $d\ge5$ the exponent of $M$ is negative, and the sum over $M>T$ is at most $C\bd T^{1/2+1/d}$. This completes the upper bounds of Theorem~\ref{t:main}.
+
+\section{Examples}\label{s:lower}
+
+\leavevmode\hypertarget{def:pair}{}\phantomsection\label{par:pair}%
+\textbf{Two modes.} Let $a$ and $b$ be annihilation operators of a mode in $A$ and a mode in $B$. Suppose that $\rho$ has weights $p_0,p_a,p_b$ on the vacuum and on the two states with one particle, a coherence $\zeta$ between the latter two, and no other matrix elements. In $R(\rho)$ the coherence joins the vacuum to the doubly occupied state, and up to local unitaries
+\begin{equation}\label{eq:two}
+\nuc{R(\rho)}=p_a+p_b+\sqrt{p_0^2+4\abs\zeta^2} ,
+\end{equation}
+because the block on the vacuum and the doubly occupied state has diagonal entries $p_0,0$ and off-diagonal entries of modulus $\abs\zeta$. Two consequences follow.
+\begin{itemize}
+\item For $H=\lambda(a^\dagger b+b^\dagger a)$ with one of the modes full and the other empty at time zero,
+\begin{equation}\label{eq:twoham}
+\cE(t)=\log(1+\abs{\sin2\lambda t}),\qquad D^+\cE(0)=2\abs\lambda .
+\end{equation}
+\item For the single jump operator $ua+vb$ with real $u,v$, the mode $a$ full and $b$ empty, the particle has amplitudes $1-u^2t/2$ and $-uvt/2$ to first order in $t$, and $p_0=u^2t$ to first order. Hence
+\begin{equation}\label{eq:twoloss}
+D^+\cE(0)=\sqrt{u^4+u^2v^2}-u^2\ \ge\ \abs{uv}-u^2 .
+\end{equation}
+At a fixed time $t>0$, with $v=1$ and $u=\lambda\to0$, the amplitudes are $1+O(\lambda^2)$ and $-\lambda(1-e^{-t/2})+O(\lambda^3)$ and $p_0=O(\lambda^2)$, with the same orders for their derivatives in $t$, so
+\begin{equation}\label{eq:late}
+\frac{d\cE}{dt}=\lambda e^{-t/2}+O_t(\lambda^2).
+\end{equation}
+\end{itemize}
+The roles of $a$ and $b$ can be exchanged. If a system consists of disjoint pairs that start in a product state and evolve separately, then $\cE$ is the sum of the values for the pairs, since the even factors commute and $R$ acts on each. A unitary change of modes inside $A$, or inside $B$, does not change $\cE$. A state in which a set of modes is full, or empty, is not changed by a unitary change of these modes.
+
+\textbf{Pairs of cubes at a plane.} Let $A=\{x_1\le L/2\}$ with $L$ even, and let $r$ be a power of two with $4r\le L$. In the layers at depths $r,\dots,2r-1$ on each side of the cut place at least $c(L/r)^{d-1}$ disjoint cubes of side $r$, in pairs that face each other (Figure~\ref{f:pairs}). The cubes for different $r$ are disjoint. For a pair of cubes put $n=r^d$, let $O$ be a real orthogonal $n\times n$ matrix with entries $\pm n^{-1/2}$, which exists since $n$ is a power of two, and let
+\[
+\lambda_r=c_0\,r^{d/2-\alpha}.
+\]
+Use one mode at each site. For the Hamiltonian example take the hopping matrix $\lambda_rO$ between the two cubes. For the loss example take $H=0$ and jump operators $b_i+\lambda_r\sum_jO_{ij}a_j$, centred at the sites of the cube in $B$. The distances are at most $Cr$ and the entries $\lambda_rn^{-1/2}=c_0r^{-\alpha}$, so \eqref{eq:loc} holds when $c_0$ is small and $J\ge1$. If $J<1$ we multiply the jump operators of the loss example by $J$, which only rescales time and changes constants. Start with the cubes in $A$ full and those in $B$ empty. The modes $\sum_jO_{ij}a_j$ are again full, and each pair of cubes splits into $n$ independent pairs of modes with parameter $\lambda_r$. By \eqref{eq:twoham} and \eqref{eq:twoloss} the rate at time zero is at least
+\[
+c\sum_r\Bigl(\frac Lr\Bigr)^{d-1}r^d\,\lambda_r=c\,c_0L^{d-1}\sum_{4r\le L}r^{d/2+1-\alpha}.
+\]
+For $\alpha=d/2+1$ this is of order $L^{d-1}\log L$ and for $\alpha<d/2+1$ of order $L^{d-1}L^{d/2+1-\alpha}$. For $\alpha>d/2+1$ the term $r=1$ suffices. This gives the lower bounds for $\Phi^{\rm pl}_L$ and $\Phi^{\rm H}_L$. In the loss example $\ell$ is a direct sum of matrices $c(I,\lambda_rO)$, so its norm is bounded, which completes the proof of Theorem~\ref{t:bounded}. At a fixed time $t>0$ take $\alpha=d/2+1$ and $c_0$ small depending on $t$. By \eqref{eq:late} the rate at time $t$ is at least $c(t)L^{d-1}\log L$. The same generators obey \eqref{eq:loc} for every smaller $\alpha$. This proves the last statement of Theorem~\ref{t:time}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.42]
+\draw[thick] (0,-.4)--(0,8.4);
+\node at (-7,8.9) {$A$}; \node at (7,8.9) {$B$};
+\foreach \y in {0,1,...,7}{\draw (-2,\y) rectangle (-1,\y+1);\draw (1,\y) rectangle (2,\y+1);\draw[gray] (-1,\y+.5)--(1,\y+.5);}
+\foreach \y in {0,2,4,6}{\draw (-4,\y) rectangle (-2,\y+2);\draw (2,\y) rectangle (4,\y+2);}
+\foreach \y in {0,4}{\draw (-8,\y) rectangle (-4,\y+4);\draw (4,\y) rectangle (8,\y+4);}
+\draw[<->] (-8,-.6)--(-4,-.6) node[midway,below]{$r$};
+\draw[<->] (4,-.6)--(8,-.6) node[midway,below]{$r$};
+\end{tikzpicture}
+\caption{Pairs of cubes at a plane. Each cube on the left is coupled to its mirror image on the right by a Hadamard matrix, so that every singular value of the coupling has the same size. All scales contribute equally at $\alpha=d/2+1$.}
+\label{f:pairs}
+\end{figure}
+
+Figure~\ref{f:blocks} shows the nuclear norm of $h_{AB}$ in one dimension for three choices of the signs of the couplings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/blocks.pdf}
+\caption{Nuclear norm of the block between the two halves of a chain of $L$ sites, computed for amplitudes $\pm\abs{x-y}^{-\alpha}$ with equal signs and with random signs (mean of three samples), and for the Hadamard blocks of Figure~\ref{f:pairs} with amplitude $(4r)^{-\alpha}$ at scale $r$. At $\alpha=3/2$ the last two grow in proportion to $\log L$ and the first stays bounded.}
+\label{f:blocks}
+\end{figure}
+
+\textbf{One particle and collective loss.} Let $d\ge3$ and $d/2<\alpha<d-1$. Let $A$ be a single corner site, full, and let all other sites be empty. Let $r$ be a power of two with $L/8<r\le L/4$, and choose a cube of $n=r^d$ sites at distance between $r$ and $2r$ from the corner. Take $n$ equal jump operators
+\[
+c_0\,r^{-\alpha}\Bigl(a+\sum_jb_j\Bigr),
+\]
+one centred at each site of the cube, where $a$ belongs to the corner and $j$ runs over the cube. This obeys \eqref{eq:loc} for small $c_0$. The $n$ equal operators act as one operator multiplied by $\sqrt n$. In terms of the normalised mode $n^{-1/2}\sum_jb_j$ it is $ua+vb$ with $u=c_0r^{-\alpha}n^{1/2}$ and $v=c_0r^{-\alpha}n$. By \eqref{eq:twoloss},
+\[
+D^+\cE(0)\ge uv\bigl(1-n^{-1/2}\bigr)\ge c\,r^{3d/2-2\alpha}.
+\]
+Since $\bd=d$, this is the lower bound $L^{e(\alpha)}$ for $\alpha<d-1$ and $\alpha<\alpha_*$. For $d-1\le\alpha<\alpha_*$, and for $d\le2$, the pairs of cubes give it. This example has a boundary of bounded size. Placing copies in disjoint cubes of side comparable to $L^{1-\varepsilon}$ gives regions with growing boundary and the exponent $(1-\varepsilon)e(\alpha)$.
+
+\textbf{The endpoint in $d\ge5$.} Let $\alpha=3d/4$. Let $A$ be a cube of side $l$ at the corner of $\Lambda$, where $l$ is a power of two, $n_A=l^d$ and $c_1\log L\le n_A\le\frac14\log_2L$. Then at least $n_A$ powers of two $r$ satisfy $\sqrt L\le r\le L/8$. All sites of $A$ are full and all others empty. Assign to $n_A$ of these scales the rows $\sigma_r$ of a Hadamard matrix of size $n_A$ (Figure~\ref{f:corner}). For each of them choose a cube $B_r$ of $n=r^d$ sites at distance between $r$ and $3r$ from $A$, disjoint for different $r$, and take $n$ jump operators
+\[
+c_0\,r^{-\alpha}\Bigl(\sum_{i\in A}\sigma_r(i)a_i+\sum_{j\in B_r}b_j\Bigr)
+\]
+centred at the sites of $B_r$. The normalised sums over $A$ are orthogonal modes for different $r$, all full, and the normalised sums over the $B_r$ are orthogonal and empty. So the system splits into $n_A$ pairs of modes with $u=c_0r^{-\alpha}\sqrt{n_An}$ and $v=c_0r^{-\alpha}n$. As $2\alpha=3d/2$,
+\[
+uv=c_0^2\sqrt{n_A},\qquad u^2=uv\sqrt{n_A/n},
+\]
+and the total rate at time zero is at least $c\,n_A^{3/2}$. Here $\bd=d\,n_A^{1-1/d}$, so the rate per unit of boundary is at least $c\,n_A^{1/2+1/d}\ge c(\log L)^{1/2+1/d}$. This completes the proof of Theorem~\ref{t:main}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.5]
+\fill[gray!60] (0,0) rectangle (.7,.7);\node at (.35,-.5) {$A$};
+\draw (0,0) rectangle (13,7);
+\draw (1.4,.9) rectangle (2.4,1.9);\draw (2.9,1.8) rectangle (4.9,3.8);\draw (6.2,2.6) rectangle (10.2,6.6);
+\node at (1.9,1.4) {\small$B_1$};\node at (3.9,2.8) {$B_2$};\node at (8.2,4.6) {$B_3$};
+\draw[dashed] (.7,.7)--(1.4,1.2);\draw[dashed] (.7,.6)--(2.9,2.2);\draw[dashed] (.7,.4)--(6.2,3.2);
+\end{tikzpicture}
+\caption{Collective loss at the endpoint. The occupied cube $A$ is coupled to cubes at many scales. Every scale uses its own sign pattern on $A$, and so its own mode of $A$, and all the rates add.}
+\label{f:corner}
+\end{figure}
+
+\section{Gaussian states under pure loss at a positive time}\label{s:time}
+
+\leavevmode\hypertarget{def:loss}{}\phantomsection\label{par:loss}%
+Let $a_x$ be the annihilation operators, where $x$ now runs over the sites and the modes at each site, and let $L_\mu=\sum_xM_{\mu x}a_x$ and $G=M^*M$. The covariance matrix of an even state is $\Gamma_{ij}=\frac i2\tr\rho[\gamma_i,\gamma_j]$, and $\Gamma_{\rm vac}$ is that of the vacuum. Let $X_t=\Gamma_t-\Gamma_{\rm vac}$. The entries of $X_t$ are real linear functions of the numbers $\tr\rho_ta_x^\dagger a_y$ and $\tr\rho_ta_xa_y$. By \eqref{eq:lind}, each index of these is damped by $G/2$, so
+\begin{equation}\label{eq:cov}
+X_t=V_tX_0V_t^{\mathsf T},
+\end{equation}
+where $V_t$ is the real matrix that represents $e^{-tG/2}$ on pairs of Majorana operators. It has the operator norm of $e^{-tG/2}$ and twice its nuclear norm. Gaussian states remain Gaussian, and $\norm{X_t}\le2$.
+
+\begin{lemma}\label{l:lip}
+For Gaussian even states with covariance matrices $\Gamma$ and $\Gamma'$, $\abs{\cE(\Gamma)-\cE(\Gamma')}\le\nuc{\Gamma-\Gamma'}$.
+\end{lemma}
+
+\begin{proof}
+The matrices $\Gamma_\theta=(1-\theta)\Gamma+\theta\Gamma'$ are covariance matrices of Gaussian states $\rho_\theta$. Let $Y=\Gamma'-\Gamma$. For linear forms let $w\wedge W=\frac12(wW+(-1)^pWw)$, where $p$ is the parity of $W$. On a product of distinct Majorana operators, $\gamma_i\wedge$ adds the factor $\gamma_i$ if it is absent and gives $0$ otherwise. A Gaussian state is a multiple of the exterior exponential of a quadratic form in the $\gamma_i$ with coefficients $\pm\frac i2\Gamma_{ij}$, so
+\[
+\frac{d}{d\theta}\rho_\theta=\pm\frac i2\sum_{i,j}Y_{ij}\,\gamma_i\wedge(\gamma_j\wedge\rho_\theta).
+\]
+Applying $R$ multiplies the terms with one index in $A$ by $i$ and those with two by $-1$, and replaces $\rho_\theta$ by $R(\rho_\theta)$. For a real unit vector the linear form $w$ is a Hermitian unitary, so $\nuc{w\wedge W}\le\nuc W$. Decompose each of the blocks $Y_{AA}$, $Y_{BB}$, $Y_{AB}$, $Y_{BA}$ by real singular vectors. As $\nuc{Y_{AA}}+\nuc{Y_{BB}}\le\nuc Y$ and $\nuc{Y_{AB}}+\nuc{Y_{BA}}\le\nuc Y$, the derivative of $R(\rho_\theta)$ has nuclear norm at most $\nuc Y\nuc{R(\rho_\theta)}$. Integrate the logarithm.
+\end{proof}
+
+\leavevmode\hypertarget{def:Q}{}\phantomsection\label{par:Q}%
+From now on $\Pi$ is the projection onto the indices $x$ in $A$.
+
+\begin{lemma}\label{l:omit}
+Let $G=K_1+K_2+\dots+K_k$ with $K_i\ge0$, and let $I\subset\{1,\dots,k\}$. At time $t$,
+\[
+D^+\cE\le4\sum_{i\in I}\nuc{\Pi K_i(1-\Pi)}+4\sum_{i\notin I}\nuc{K_ie^{-tG/2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Compare the evolution from time $t$ with the pure loss evolution from the same state whose Gram matrix is $K=\sum_{i\in I}K_i$. After a time $\tau$ the covariance matrices differ by $\frac\tau2(K'X_t+X_tK'^{\mathsf T})+o(\tau)$, where $K'$ is the real matrix representing $G-K$. By \eqref{eq:cov} the nuclear norm is at most $\tau\cdot2\cdot2\sum_{i\notin I}\nuc{K_ie^{-tG/2}}+o(\tau)$. Lemma~\ref{l:lip} gives the second sum. For the evolution with Gram matrix $K$ use Proposition~\ref{p:rate}. In terms of Majorana operators the Gram matrix is $\frac14K\otimes\bigl(\begin{smallmatrix}1&i\\-i&1\end{smallmatrix}\bigr)$, and the nuclear norm of its block joining $A$ to $B$ is $\frac12\nuc{\Pi K(1-\Pi)}$.
+\end{proof}
+
+\textbf{Commutators.} Write $\alpha=d/2+1+\delta$ with $\delta\ge0$, and for $\lambda\ge1$ put $S=(1+G/\lambda)^{-1}$. Let $\Pi_{\rm c}$ project onto the channels with centre in $A$, and let $\Delta=\Pi_{\rm c}M-M\Pi$. Its entries are those of $M$ that join a centre and an input of different colours, up to sign. Since $[\Pi,G]=M^*\Delta-\Delta^*M$,
+\begin{equation}\label{eq:comm}
+\lambda[\Pi,S]=-S[\Pi,G]S=S(\Delta^*M-M^*\Delta)S .
+\end{equation}
+
+\begin{lemma}\label{l:comm}
+We have $[\Pi,S]=\sum_rY_r$, where the sum is over powers of two $r\le L$, with $\nuc{Y_r}\le C\bd\lambda^{-1/2}r^{-\delta}$ and $\rank Y_r\le C\bd r^d$.
+\end{lemma}
+
+\begin{proof}
+Split $\Delta$ into shells $r$ and centre cores, with pieces $\Delta_Q$, and leave the other factor $M$ whole. By the functional calculus $\norm{MS}\le\sqrt\lambda$. Let $m=m(Q)$. Either the inputs or the centres of $\Delta_Q$ of the smaller colour number at most $Cm$. Splitting $\Delta_Q$ by the colour of the inputs, we have $\fro{\Delta_Q}\le C\sqrt m\,r^{-1-\delta}$ by \eqref{eq:row} for each part. If the inputs have the smaller colour, the rank is at most $Cm$ and $\nuc{S\Delta_Q^*MS}\le C\sqrt m\,\sqrt\lambda\,\fro{\Delta_Q}$. If the centres have the smaller colour, at most $m$ centres occur, the rows of $M$ with these centres have Hilbert--Schmidt norm at most $C\sqrt m$, and $\nuc{S\Delta_Q^*MS}\le C\sqrt m\,\fro{\Delta_Q}$. In both cases we get at most $C\sqrt\lambda\,m\,r^{-1-\delta}$. The other term in \eqref{eq:comm} is the adjoint up to sign. Sum over $Q$ with Lemma~\ref{l:iso} and divide by $\lambda$. For the rank, at most $C\bd$ boxes contribute, each with rank at most $Cr^d$.
+\end{proof}
+
+\begin{lemma}\label{l:mult}
+Let $\psi$ be a smooth function on $[0,1]$ and $k\ge1$ an integer. There are linear maps $\mathcal T$ and $\mathcal T_k$ on matrices, depending on $S$ and $\psi$, with $[\Pi,\psi(S)]=\mathcal T([\Pi,S])$ and, for every $Y$,
+\[
+\nuc{\mathcal T(Y)}\le C_\psi\nuc Y,\qquad \nuc{\mathcal T(Y)-\mathcal T_k(Y)}\le C_\psi k^{-2}\nuc Y,\qquad \rank\mathcal T_k(Y)\le Ck^2\rank Y .
+\]
+\end{lemma}
+
+\begin{proof}
+In an eigenbasis of $S$, $[\Pi,\psi(S)]$ is obtained from $[\Pi,S]$ by multiplying the entry at eigenvalues $x,y$ by $\int_0^1\psi'(y+\theta(x-y))\,d\theta$. This is a smooth function on $[0,1]^2$. Extend it to a smooth function that is periodic on a larger square. Its Fourier series $\sum c_{jl}e^{i\kappa(jx+ly)}$ has rapidly decreasing coefficients, and the term $(j,l)$ acts as $Y\mapsto c_{jl}e^{i\kappa jS}Ye^{i\kappa lS}$. Let $\mathcal T_k$ keep the terms with $\abs j,\abs l\le k$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{t:time}]
+Let first $\delta>0$. Choose a smooth partition $1=\chi_0(x)^2+\sum_{\lambda=2,4,8,\dots}\chi(x/\lambda)^2$ for $x\ge0$, with $\chi_0$ supported in $[0,2]$ and $\chi$ in $[\frac12,2]$. Then
+\[
+G=G\chi_0(G)^2+\sum_\lambda F_\lambda^2,\qquad F_\lambda=\sqrt\lambda\,\varphi(G/\lambda),\quad\varphi(x)=\sqrt x\,\chi(x).
+\]
+The first term is $\psi_0(S)$ with $\lambda=1$ and $\psi_0$ smooth, so by Lemmas~\ref{l:mult} and~\ref{l:comm} its block joining $A$ to $B$ has nuclear norm at most $C\bd\sum_rr^{-\delta}\le C\bd$. We put it in $I$ in Lemma~\ref{l:omit}.
+
+Fix $\lambda$ and write $F=F_\lambda=\sqrt\lambda\,\psi(S)$ with $\psi$ smooth. By the two lemmas, for all integers $k,\varrho\ge1$ the block $\Pi F(1-\Pi)$ is within nuclear distance
+\[
+C\bd\,(\varrho^{-\delta}+k^{-2})
+\]
+of a matrix of rank at most $C\bd\varrho^dk^2$: keep the $Y_r$ with $r\le\varrho$ and apply $\mathcal T_k$. Let $s_1\ge s_2\ge\dots$ be the singular values of this block. Since the best approximation of given rank in nuclear norm removes the largest singular values, the sum of the $s_i$ with $i>N:=\lceil C\bd\varrho^dk^2\rceil$ is at most $C\bd(\varrho^{-\delta}+k^{-2})$. Rotate the rows of $F$ with index in $A$ to left singular vectors of this block, and in the same way the rows with index in $B$. This does not change $F^*F=F^2$, which becomes a sum of matrices $w_i^*w_i$ over the rows. A row satisfies $\norm{w_i}\le C\sqrt\lambda$, and its part on the other side of the cut has norm $s_i$. Hence $\nuc{\Pi w_i^*w_i(1-\Pi)}\le C\sqrt\lambda\,s_i$. Since $w_i^*$ lies in the spectral subspace $G\ge\lambda/2$, also $\nuc{w_i^*w_ie^{-tG/2}}\le C\lambda e^{-t\lambda/4}$. In Lemma~\ref{l:omit} omit the first $N$ rows on each side and put the others in $I$. The cost of this $\lambda$ is at most
+\[
+C\bd\Bigl[\lambda e^{-t\lambda/4}\varrho^dk^2+\sqrt\lambda\,(\varrho^{-\delta}+k^{-2})\Bigr].
+\]
+With $k=\lambda$ and $\varrho=\lceil\lambda^{2/\delta}\rceil$, the sum over $\lambda=2,4,8,\dots$ converges, to a constant that depends on $t$.
+
+Let now $\delta=0$. Put $\lambda=C_t\log(2L)$ and $K_1=G\chi_1(G/\lambda)$, with $\chi_1$ smooth, $0\le\chi_1\le1$, equal to $1$ on $[0,1]$ and to $0$ on $[2,\infty)$. Then $K_1=\lambda\psi_1(S)$ with $\psi_1$ smooth, and by Lemmas~\ref{l:mult} and~\ref{l:comm}
+\[
+\nuc{\Pi K_1(1-\Pi)}\le C\lambda\,\bd\lambda^{-1/2}\sum_{r\le L}1\le C_t'\bd(1+\log L)^{3/2}.
+\]
+The rest, $K_2=G-K_1$, has $\nuc{K_2e^{-tG/2}}\le sL^d\sup_{x\ge\lambda}xe^{-tx/2}\le C_t'$ when $C_t$ is large. Since $\bd\ge1$, Lemma~\ref{l:omit} finishes the proof.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\linewidth]{figures/burst.pdf}
+\caption{A single occupied corner site in $d=6$ with $\alpha=4.2$, between $d/2+1=4$ and $3d/4=4.5$. For every power of two $r\ge2$ up to a largest scale there are $r^d$ jump operators $r^{-\alpha}(a+\sum_jb_j)$, with disjoint sets of $r^d$ sites. Left: the negativity as a function of time. Right: the rate at time zero grows like the largest scale to the power $3d/2-2\alpha=0.6$, and the rate at time one does not grow. The evolution of the single particle is computed exactly.}
+\label{f:burst}
+\end{figure}
+
+\section{Equal signs}\label{s:uniform}
+
+\begin{proof}[Proof of Proposition~\ref{p:uniform}]
+\leavevmode\hypertarget{def:ker}{}\phantomsection\label{par:ker}%
+The jump operators do not contribute to $C$. Write the sites of $A$ as $(L/2+1-i,\eta)$ and those of $B$ as $(L/2+j,\eta')$ with $i,j\ge1$ and $\eta,\eta'\in\{1,\dots,L\}^{d-1}$. The hopping matrix between $A$ and $B$ is $\tau\mathcal K$ with
+\[
+\mathcal K\bigl((i,\eta),(j,\eta')\bigr)=\bigl((i+j-1)^2+\abs{\eta-\eta'}_{\rm e}^2\bigr)^{-\alpha/2}.
+\]
+In Majorana operators $a^\dagger b+b^\dagger a=\frac i2(\gamma_1\gamma_2'-\gamma_2\gamma_1')$ for $a=\frac12(\gamma_1+i\gamma_2)$ and $b=\frac12(\gamma_1'+i\gamma_2')$, so $\nuc{h_{AB}}=\abs\tau\nuc{\mathcal K}$. We claim that $\mathcal K$ is positive semidefinite. For $d=1$ this follows from
+\[
+(i+j-1)^{-\alpha}=\frac1{\Gamma(\alpha)}\int_0^\infty\theta^{\alpha-1}e^{-\theta(i-1/2)}e^{-\theta(j-1/2)}\,d\theta .
+\]
+Let $d\ge2$, let $w>0$ and $\nu=(\alpha-d+1)/2>0$. The Fourier transform of $\eta\mapsto(w^2+\abs\eta_{\rm e}^2)^{-\alpha/2}$ on $\mathbb R^{d-1}$ is a positive constant times $(\abs k_{\rm e}/w)^\nu K_\nu(w\abs k_{\rm e})$, where $K_\nu$ is the modified Bessel function, and
+\[
+w^{-\nu}K_\nu(w\kappa)=c_\nu\kappa^\nu\int_1^\infty e^{-w\kappa\theta}(\theta^2-1)^{\nu-1/2}\,d\theta,\qquad c_\nu>0 .
+\]
+With $w=(i-\frac12)+(j-\frac12)$ the exponential factorises, so for every vector $f$ the form $\sum\overline{f(i,\eta)}f(j,\eta')\mathcal K$ is an integral with positive weight of squares $\bigl|\sum f(i,\eta)e^{ik\cdot\eta-\kappa\theta(i-1/2)}\bigr|^2$, up to replacing $k$ by $-k$. This is reflection positivity of the interaction $\abs{x-y}_{\rm e}^{-\alpha}$ in a plane between lattice sites. For a positive semidefinite matrix the nuclear norm is the trace, which is $L^{d-1}\sum_{i\le L/2}(2i-1)^{-\alpha}$. Proposition~\ref{p:rate} gives the claim.
+\end{proof}
+
+For $d=1,2$ the condition is $\alpha>1$. In the numerical study of \cite{MG} the area law for equal signs holds for $\alpha>1$ in one and two dimensions, with single-site loss or without it. For $d=3$ the proposition covers $2<\alpha\le5/2$, where the area law fails for general signs.
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item For $d\ge5$ and $\alpha=d/2+1$, what is the order of the largest rate at a fixed positive time in Theorem~\ref{t:time}? It lies between $\log L$ and $(\log L)^{3/2}$ per unit of boundary. The upper bound cuts $G$ at $\lambda$ of order $\log L$ and adds the terms $Y_r$ of Lemma~\ref{l:comm} over all scales by the triangle inequality, which gives $\sqrt\lambda\,\log L$.
+\item Does Theorem~\ref{t:time} hold in dimension $d\ge5$ when there is also a quadratic Hamiltonian, or both loss and gain? The proof uses that the damping and the relaxation of the covariance matrix are governed by the same matrix $G$.
+\item If the initial state is not Gaussian, the covariance matrix does not control the negativity. Is $d/2+1$ still the threshold at a positive time in $d\ge5$? Both the identity \eqref{eq:cov} and Lemma~\ref{l:lip} use that the state is Gaussian.
+\item In \cite{MG} the numerical rate for random signs at $\alpha=d/2+1$ obeys the area law once loss at a fixed rate acts on every site. For which $\alpha$ is this so for all choices of signs? With loss at rate $\omega$ on every site, \eqref{eq:two} shows that a full and an empty mode coupled by $\lambda(a^\dagger b+b^\dagger a)$ gain negativity at the rate $\sqrt{\omega^2+4\lambda^2}-\omega\le2\lambda^2/\omega$, so at $\alpha=d/2+1$ the pairs of cubes started full and empty no longer give a lower bound that grows with $L$.
+\item For interacting long-range Hamiltonians the known sufficient condition for entropy is $\alpha>d+1$ \cite{GFBG}. Can it be relaxed for even interactions of fermions, and does the nuclear norm of a suitable matrix again give the answer? The proof of Proposition~\ref{p:rate} splits the terms joining $A$ to $B$ by a singular value decomposition of $h_{AB}$, and quartic terms have tensors of coefficients, for which there is no such decomposition.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source file, the compiled paper and the program \texttt{checks.py}, which draws the figures and compares the formulas of Sections~\ref{s:rate} and~\ref{s:lower} with exact density matrices, are at \url{https://github.com/yspennstate/fermionic-negativity-dynamical-area-law}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed the thresholds in Theorems~\ref{t:main} and~\ref{t:bounded}, the endpoint order in dimension at least five and the first statement of Theorem~\ref{t:time}, and wrote the first proofs. A Claude Opus 5.6 (Anthropic) agent checked those proofs, worked out the orders below the thresholds and the bound with the power $3/2$ in Theorem~\ref{t:time}, proved Proposition~\ref{p:uniform}, searched the literature, wrote the program and the figures, and wrote the paper. A Claude Sonnet 5.6 (Anthropic) agent read the proofs, checked the statements quoted from~\cite{MG} and added to Section~\ref{s:open} the points where the proofs stop. No proof assistant was used.
+
+The question and the condition $\alpha>d+1$ are due to Matsuda and Gong~\cite{MG}, and the partial time reversal to Shapourian, Shiozaki and Ryu~\cite{SSR}. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{CRP} A.~Cros Carrillo de Albornoz, D.~C.~Rose and A.~Pal, Entanglement transition and heterogeneity in long-range quadratic Lindbladians, \emph{Phys. Rev. B} 109 (2024), 214204. \href{https://arxiv.org/abs/2303.07070}{arXiv:2303.07070}.
+\bibitem{GFBG} Z.-X.~Gong, M.~Foss-Feig, F.~G.~S.~L.~Brand\~ao and A.~V.~Gorshkov, Entanglement area laws for long-range interacting systems, \emph{Phys. Rev. Lett.} 119 (2017), 050501. \href{https://arxiv.org/abs/1702.05368}{arXiv:1702.05368}.
+\bibitem{LW} L.~H.~Loomis and H.~Whitney, An inequality related to the isoperimetric inequality, \emph{Bull. Amer. Math. Soc.} 55 (1949), 961--962.
+\bibitem{MG} R.~Matsuda and Z.~Gong, Entanglement negativity in free fermions: twisted characteristic polynomial, universal bounds, and area laws, \emph{Phys. Rev. Research} 8 (2026), L042026. \href{https://arxiv.org/abs/2507.20947}{arXiv:2507.20947}. Theorem and lemma numbers refer to version~2 of the preprint.
+\bibitem{SSR} H.~Shapourian, K.~Shiozaki and S.~Ryu, Partial time-reversal transformation and entanglement negativity in fermionic systems, \emph{Phys. Rev. B} 95 (2017), 165101. \href{https://arxiv.org/abs/1611.07536}{arXiv:1611.07536}.
+\bibitem{VMV} K.~Van Acoleyen, M.~Mari\"en and F.~Verstraete, Entanglement rates and area laws, \emph{Phys. Rev. Lett.} 111 (2013), 170501. \href{https://arxiv.org/abs/1304.5931}{arXiv:1304.5931}.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$\Lambda$, $L$, $d$, $\abs{x-y}$, $s$ & lattice cube; its side; dimension; maximum distance; modes at a site & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:lattice]{p.~\pageref*{par:lattice}}\\\noalign{\vskip8pt}
+$\gamma_i$, $\delta_{ij}$, $A$, $B$, $\bd$ & Majorana operators; Kronecker symbol; region and complement; number of boundary pairs & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:lattice]{p.~\pageref*{par:lattice}}\\\noalign{\vskip8pt}
+$\rho$, $H$, $h$, $L_\mu$, $\ell$, $\mu=(z,k)$ & state; Hamiltonian and its matrix; jump operators and their matrix; centre and channel & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\noalign{\vskip8pt}
+$h_{xy}$, $\ell_{zx}$, $J$, $\alpha$ & blocks between sites; bound and decay exponent of the coefficients & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\\noalign{\vskip8pt}
+$R$, $\cE$, $\nuc\cdot$, $D^+$, $\tr$, $\rank$ & partial time reversal; logarithmic negativity; nuclear norm; upper right derivative; trace; rank & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:neg]{p.~\pageref*{par:neg}}\\\noalign{\vskip8pt}
+$\alpha_*$, $e(\alpha)$ & threshold for all regions; growth exponent & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:exp]{p.~\pageref*{par:exp}}\\\noalign{\vskip8pt}
+$\Phi_L$, $\Phi_L^{\rm pl}$, $\Phi^{\rm H}_L$, $f\asymp g$ & largest rate per unit of boundary for all regions, for the half cube, and without jumps; same order & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:rates]{p.~\pageref*{par:rates}}\\\noalign{\vskip8pt}
+$K$ (Theorem~\ref*{t:bounded}) & bound on the norm of $\ell$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:K]{p.~\pageref*{par:K}}\\\noalign{\vskip8pt}
+$\tau$ (Proposition~\ref*{p:uniform}), $\abs\cdot_{\rm e}$, $a_x$ & hopping strength; Euclidean distance; annihilation operators & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:uni]{p.~\pageref*{par:uni}}\\\noalign{\vskip8pt}
+$h_{AB}$, $C_{ab}$, $C$ as a matrix & blocks of $h$ and of the Gram matrix $\ell^*\ell$ joining $A$ to $B$; elsewhere $C$, $c$ are constants & \hyperref[s:rate]{\S\ref*{s:rate}} & \hyperref[par:blocks]{p.~\pageref*{par:blocks}}\\\noalign{\vskip8pt}
+$u$, $v$, $W$, $p$, $N$, $S_\tau$, $X$ & linear forms in $A$ and $B$; an operator and its parity; $R(\rho)$; local semigroup; cross terms & \hyperref[s:rate]{\S\ref*{s:rate}} & \hyperref[p:rate]{p.~\pageref*{p:rate}}\\\noalign{\vskip8pt}
+$r$, $Q$, $m(Q)$ & scale; box; size of the smaller colour in the box & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[par:boxes]{p.~\pageref*{par:boxes}}\\\noalign{\vskip8pt}
+$\theta$, $l_i$, $a_i$, $\pi_i$ & density of the smaller colour; sides; fractions of lines; projections & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[l:iso]{p.~\pageref*{l:iso}}\\\noalign{\vskip8pt}
+$h^{(r)}$, $\ell^{(r)}$, $\fro\cdot$ & shells of scale $r$; Hilbert--Schmidt norm & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[par:shells]{p.~\pageref*{par:shells}}\\\noalign{\vskip8pt}
+$q$, $D$, $F$, $P$ & smaller scale; factors from the two shells; their product in a box & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[l:two]{p.~\pageref*{l:two}}\\\noalign{\vskip8pt}
+$q_0$ & scale at which the two bounds agree & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[l:scale]{p.~\pageref*{l:scale}}\\\noalign{\vskip8pt}
+$E$, $S$, $E_Q$, $S_Q$ & parts of $\ell$ with inputs in $A$ and in $B$ in the proof of Theorem~\ref*{t:bounded}; their pieces in a box & \hyperref[s:upper]{\S\ref*{s:upper}} & \hyperref[par:split]{p.~\pageref*{par:split}}\\\noalign{\vskip8pt}
+$T$, $M$ (Section~\ref*{s:end}), $g$, $\Sigma$ & number of scales; size class of $m(Q)$; ratio of volumes; sum over a group & \hyperref[s:end]{\S\ref*{s:end}} & \hyperref[par:group]{p.~\pageref*{par:group}}\\\noalign{\vskip8pt}
+$a$, $b$, $p_0$, $p_a$, $p_b$, $\zeta$, $\lambda$, $u$, $v$ & two modes; weights and coherence; hopping or loss parameter; coefficients of the jump operator & \hyperref[s:lower]{\S\ref*{s:lower}} & \hyperref[par:pair]{p.~\pageref*{par:pair}}\\\noalign{\vskip8pt}
+$O$, $n$, $\lambda_r$, $c_0$ & Hadamard matrix divided by $\sqrt n$; volume of a cube; coupling at scale $r$; small constant & \hyperref[s:lower]{\S\ref*{s:lower}} & \hyperref[par:pair]{p.~\pageref*{par:pair}}\\\noalign{\vskip8pt}
+$l$, $n_A$, $\sigma_r$, $B_r$ & side and volume of $A$; sign patterns; cubes in $B$ at the endpoint & \hyperref[s:lower]{\S\ref*{s:lower}} & \hyperref[f:corner]{p.~\pageref*{f:corner}}\\\noalign{\vskip8pt}
+$M$, $G$, $\Gamma$, $\Gamma_{\rm vac}$, $X_t$, $V_t$ & loss matrix; its Gram matrix; covariance matrices; difference from the vacuum; damping & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[par:loss]{p.~\pageref*{par:loss}}\\\noalign{\vskip8pt}
+$Y$, $w\wedge W$ & difference of covariance matrices; exterior product & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[l:lip]{p.~\pageref*{l:lip}}\\\noalign{\vskip8pt}
+$\Pi$, $K_i$, $I$ & projection onto $A$; parts of $G$; the set of retained parts & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[par:Q]{p.~\pageref*{par:Q}}\\\noalign{\vskip8pt}
+$\delta$, $S$, $\Pi_{\rm c}$, $\Delta$, $Y_r$ & $\alpha-d/2-1$; resolvent at $\lambda$; projection onto centres in $A$; crossing part of $M$; terms of the commutator & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[l:comm]{p.~\pageref*{l:comm}}\\\noalign{\vskip8pt}
+$\psi$, $\mathcal T$, $\mathcal T_k$ & smooth function; multiplier maps & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[l:mult]{p.~\pageref*{l:mult}}\\\noalign{\vskip8pt}
+$\chi_0$, $\chi$, $\chi_1$, $F_\lambda$, $\varphi$, $\varrho$, $w_i$, $s_i$ & cutoffs; spectral band of $G$; its profile; scale cutoff; rows of $F$; singular values & \hyperref[s:time]{\S\ref*{s:time}} & \hyperref[l:mult]{p.~\pageref*{l:mult}}\\\noalign{\vskip8pt}
+$\mathcal K$, $\nu$, $K_\nu$, $\eta$ & hopping kernel; order; modified Bessel function; coordinates along the plane & \hyperref[s:uniform]{\S\ref*{s:uniform}} & \hyperref[par:ker]{p.~\pageref*{par:ker}}\\
+\end{longtable}\endgroup
+\end{document}

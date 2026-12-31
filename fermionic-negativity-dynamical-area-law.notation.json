@@ -1,0 +1,651 @@
+{
+  "labels": {
+    "f:corner": [
+      "5",
+      "10",
+      "figure.5"
+    ],
+    "l:comm": [
+      "6.3",
+      "11",
+      "theorem.6.3"
+    ],
+    "l:iso": [
+      "3.1",
+      "5",
+      "theorem.3.1"
+    ],
+    "l:lip": [
+      "6.1",
+      "11",
+      "theorem.6.1"
+    ],
+    "l:mult": [
+      "6.4",
+      "12",
+      "theorem.6.4"
+    ],
+    "l:scale": [
+      "3.3",
+      "6",
+      "theorem.3.3"
+    ],
+    "l:two": [
+      "3.2",
+      "6",
+      "theorem.3.2"
+    ],
+    "p:rate": [
+      "2.1",
+      "4",
+      "theorem.2.1"
+    ],
+    "par:K": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "par:Q": [
+      "6",
+      "11",
+      "section*.15"
+    ],
+    "par:blocks": [
+      "2",
+      "4",
+      "section*.8"
+    ],
+    "par:boxes": [
+      "3",
+      "5",
+      "section*.9"
+    ],
+    "par:exp": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "par:group": [
+      "4",
+      "7",
+      "section*.12"
+    ],
+    "par:ker": [
+      "7",
+      "13",
+      "section*.16"
+    ],
+    "par:lattice": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "par:loss": [
+      "6",
+      "10",
+      "section*.14"
+    ],
+    "par:model": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "par:neg": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "par:pair": [
+      "5",
+      "8",
+      "section*.13"
+    ],
+    "par:rates": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "par:shells": [
+      "3",
+      "5",
+      "section*.10"
+    ],
+    "par:split": [
+      "3",
+      "6",
+      "section*.11"
+    ],
+    "par:uni": [
+      "1",
+      "3",
+      "section*.7"
+    ],
+    "s:end": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "s:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s:lower": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "s:rate": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "s:time": [
+      "6",
+      "10",
+      "section.6"
+    ],
+    "s:uniform": [
+      "7",
+      "13",
+      "section.7"
+    ],
+    "s:upper": [
+      "3",
+      "5",
+      "section.3"
+    ]
+  },
+  "pdf": "fc683b3fb19f5084e7594c863effbd78f93478c297045c30ae998a4ff12e5955",
+  "review": {
+    "items": {
+      "64:i@s:intro": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "66:m^{\\alpha/d}@s:upper": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "66:s_1@s:time": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 27
+      },
+      "66:u_k@s:rate": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:C_1": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:C_\\psi": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:C_t": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:C_t'": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:H_\\times": {
+        "reason": "The Hamiltonian terms joining the two regions, defined where it is used",
+        "row": 0
+      },
+      "70:K'": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 24
+      },
+      "70:K_1": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 24
+      },
+      "70:K_2": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 24
+      },
+      "70:L^{d-1}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:L^{d/2+1-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 6
+      },
+      "70:L^{e(\\alpha)}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 6
+      },
+      "70:L_\\mu^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 3
+      },
+      "70:M^{1/d}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "70:O_{ij}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 20
+      },
+      "70:T^{1/2+1/d}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 18
+      },
+      "70:Y_{AA}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 23
+      },
+      "70:Y_{AB}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 23
+      },
+      "70:Y_{BA}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 23
+      },
+      "70:Y_{BB}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 23
+      },
+      "70:\\Delta_Q": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 25
+      },
+      "70:\\Gamma'": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 22
+      },
+      "70:\\Gamma_{ij}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 22
+      },
+      "70:\\Phi^\\rmpl_L": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 7
+      },
+      "70:\\eta'": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 28
+      },
+      "70:\\gamma_1": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_1'": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_2": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_2'": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_a": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_b": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_j": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\gamma_{a'}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 2
+      },
+      "70:\\kappa": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:\\kappa^\\nu": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:\\lambda^2": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 25
+      },
+      "70:\\lambda^{-1/2}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 25
+      },
+      "70:\\mathbbR^{d-1}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:\\mathbbZ^d": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 1
+      },
+      "70:\\norm": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 5
+      },
+      "70:\\omega": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:\\omega^2": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "70:\\psi_0": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 27
+      },
+      "70:\\psi_1": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 27
+      },
+      "70:\\rho_\\theta": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 13
+      },
+      "70:\\rho_t": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 3
+      },
+      "70:\\rho_{t+\\tau}": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 3
+      },
+      "70:\\theta^{1-1/d}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 13
+      },
+      "70:\\varepsilon": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:\\varrho^d": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:\\varrho^{-\\delta}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 25
+      },
+      "70:a^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 19
+      },
+      "70:a_j": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 20
+      },
+      "70:a_x^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 9
+      },
+      "70:a_y": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 9
+      },
+      "70:b^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 19
+      },
+      "70:b_j": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 20
+      },
+      "70:c": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:c_\\nu": {
+        "reason": "A constant, introduced or described in the sentence that uses it",
+        "row": 0
+      },
+      "70:c_{jl}": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:e^{-t/2}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:e^{-tG/2}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:e^{-t\\lambda/4}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:g^{-1/4}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 18
+      },
+      "70:g^{1/4}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 18
+      },
+      "70:i^k": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:i^{-1}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 26
+      },
+      "70:k^{-2}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 26
+      },
+      "70:k^{d/2-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 14
+      },
+      "70:k_\\rme": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:m^{1-1/d}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "70:n^{-1/2}": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "Standard Landau symbol for orders of magnitude, not a quantity of this paper",
+        "row": 0
+      },
+      "70:q^d": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "70:q^{d-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 15
+      },
+      "70:q^{d/2-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 15
+      },
+      "70:r^d": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 12
+      },
+      "70:r^{-1-\\delta}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 25
+      },
+      "70:r^{-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 4
+      },
+      "70:r^{-\\delta}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 25
+      },
+      "70:r^{3d/2-2\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 14
+      },
+      "70:r^{d-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 14
+      },
+      "70:r^{d/2+1-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 14
+      },
+      "70:r^{d/2-\\alpha}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 14
+      },
+      "70:r^{e(\\alpha)}": {
+        "reason": "A power or expression built from symbols listed in that row",
+        "row": 6
+      },
+      "70:s_k": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:target-row-10@par:blocks": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 10
+      },
+      "70:target-row-11@p:rate": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 11
+      },
+      "70:target-row-13@l:iso": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 13
+      },
+      "70:target-row-15@l:two": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 15
+      },
+      "70:target-row-16@l:scale": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 16
+      },
+      "70:target-row-19@par:pair": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 19
+      },
+      "70:target-row-20@par:pair": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 20
+      },
+      "70:target-row-21@f:corner": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 21
+      },
+      "70:target-row-22@par:loss": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 22
+      },
+      "70:target-row-23@l:lip": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 23
+      },
+      "70:target-row-24@par:Q": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 24
+      },
+      "70:target-row-25@l:comm": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 25
+      },
+      "70:target-row-27@l:mult": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 27
+      },
+      "70:target-row-3@par:model": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 3
+      },
+      "70:target-row-4@par:model": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 4
+      },
+      "70:target-row-5@par:neg": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 5
+      },
+      "70:target-row-8@par:K": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 8
+      },
+      "70:target-row-9@par:uni": {
+        "reason": "The definition link of this row lands on the passage introducing it",
+        "row": 9
+      },
+      "70:u^2": {
+        "reason": "A power or exponential of a local variable or of a constant",
+        "row": 0
+      },
+      "70:u^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:u_\\mu": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:u_\\mu^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:v_\\mu": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:v_\\mu^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:v_k": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:w^\\dagger": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 11
+      },
+      "70:x_1": {
+        "reason": "This symbol is listed with its meaning in that row of the table",
+        "row": 1
+      },
+      "70:x_k": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      },
+      "70:y_k": {
+        "reason": "A local index or variable, introduced in the proof that uses it",
+        "row": 0
+      }
+    },
+    "source": "f42ff59f44a469d40dcc0aeca5168edf242c4c6cedb87d3085aa588604fdbed5"
+  },
+  "source": "f42ff59f44a469d40dcc0aeca5168edf242c4c6cedb87d3085aa588604fdbed5",
+  "version": "1.0"
+}
